@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Shield Rangers - Kids' Cyber Defence Quest</title>
+    <!-- Google Fonts: Space Grotesk for game theme, Outfit for general body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=1.0.2">
+</head>
+<body>
+    <!-- Background Canvas for Interactive Network Nodes -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Confetti Canvas for Victory Celebrations -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Sound Control Toggle (Floating) -->
+    <div class="sound-control" id="sound-toggle" title="Toggle Sound">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="speaker-icon">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        </svg>
+    </div>
+
+    <!-- MAIN GAME CONTAINER -->
+    <main id="game-container">
+        
+        <!-- ================= WELCOME SCREEN ================= -->
+        <section id="screen-welcome" class="screen active">
+            <div class="card glassmorphic welcome-card">
+                <div class="banner-wrapper">
+                    <img src="assets/cyber_shield_banner.jpg" alt="Cyber Shield Rangers" class="welcome-banner">
+                    <div class="banner-overlay"></div>
+                </div>
+                
+                <h1 class="game-title glow-text">CYBER SHIELD RANGERS</h1>
+                <p class="game-subtitle">Become a Cadet, complete simulator missions, and earn your Cyber Shield badge!</p>
+
+                <div class="setup-form">
+                    <div class="input-group">
+                        <label for="cadet-name">Enter Your Cadet Codename:</label>
+                        <input type="text" id="cadet-name" placeholder="E.g., Agent Sparky..." maxlength="15" autocomplete="off">
+                        <div class="input-error" id="name-error">Please enter a codename (min 3 characters)</div>
+                    </div>
+
+                    <div class="avatar-selection-wrapper">
+                        <label>Choose Your AI Ally Companion:</label>
+                        <div class="avatar-grid">
+                            <div class="avatar-card selected" data-avatar="robo">
+                                <div class="avatar-svg-container">
+                                    <!-- Robo SVG -->
+                                    <svg viewBox="0 0 100 100" class="avatar-svg">
+                                        <defs>
+                                            <linearGradient id="robo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" stop-color="#00f2fe" />
+                                                <stop offset="100%" stop-color="#4facfe" />
+                                            </linearGradient>
+                                        </defs>
+                                        <rect x="25" y="25" width="50" height="40" rx="15" fill="url(#robo-grad)" />
+                                        <rect x="30" y="30" width="40" height="25" rx="8" fill="#0f172a" />
+                                        <!-- Eyes -->
+                                        <circle cx="42" cy="42" r="5" fill="#00ffcc" class="eye-glow" />
+                                        <circle cx="58" cy="42" r="5" fill="#00ffcc" class="eye-glow" />
+                                        <!-- Mouth -->
+                                        <path d="M45 50 Q50 54 55 50" stroke="#00ffcc" stroke-width="3" fill="none" stroke-linecap="round" />
+                                        <!-- Antenna -->
+                                        <line x1="50" y1="25" x2="50" y2="12" stroke="#4facfe" stroke-width="4" stroke-linecap="round" />
+                                        <circle cx="50" cy="10" r="5" fill="#00ffcc" />
+                                        <!-- Ears / Bolts -->
+                                        <rect x="19" y="38" width="6" height="14" rx="2" fill="#00f2fe" />
+                                        <rect x="75" y="38" width="6" height="14" rx="2" fill="#00f2fe" />
+                                        <!-- Body -->
+                                        <path d="M35 65 L65 65 L70 90 L30 90 Z" fill="url(#robo-grad)" />
+                                        <circle cx="50" cy="78" r="6" fill="#0f172a" />
+                                        <circle cx="50" cy="78" r="3" fill="#00ffcc" />
+                                    </svg>
+                                </div>
+                                <span>Neon Robo</span>
+                            </div>
+
+                            <div class="avatar-card" data-avatar="ninja">
+                                <div class="avatar-svg-container">
+                                    <!-- Ninja SVG -->
+                                    <svg viewBox="0 0 100 100" class="avatar-svg">
+                                        <defs>
+                                            <linearGradient id="ninja-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" stop-color="#b92b27" />
+                                                <stop offset="100%" stop-color="#1565c0" />
+                                            </linearGradient>
+                                        </defs>
+                                        <!-- Hood -->
+                                        <circle cx="50" cy="48" r="28" fill="#1e293b" stroke="#3b82f6" stroke-width="2" />
+                                        <!-- Mask opening -->
+                                        <path d="M30 40 C35 34, 65 34, 70 40 C72 45, 72 52, 70 56 C65 62, 35 62, 30 56 C28 52, 28 45, 30 40 Z" fill="#fbcfe8" />
+                                        <!-- Visor Eyes -->
+                                        <rect x="35" y="42" width="30" height="8" rx="4" fill="#3b82f6" class="visor-glow" />
+                                        <circle cx="43" cy="46" r="2.5" fill="#ffffff" />
+                                        <circle cx="57" cy="46" r="2.5" fill="#ffffff" />
+                                        <!-- Headband tails -->
+                                        <path d="M75 42 Q85 45 88 38" stroke="#3b82f6" stroke-width="4" fill="none" stroke-linecap="round" />
+                                        <path d="M74 48 Q84 53 82 60" stroke="#3b82f6" stroke-width="4" fill="none" stroke-linecap="round" />
+                                        <!-- Body -->
+                                        <path d="M25 76 C25 65, 35 68, 50 68 C65 68, 75 65, 75 76 L75 90 L25 90 Z" fill="#0f172a" stroke="#3b82f6" stroke-width="2" />
+                                        <!-- Badge/Logo on Chest -->
+                                        <polygon points="50,72 55,77 50,82 45,77" fill="#3b82f6" />
+                                    </svg>
+                                </div>
+                                <span>Pixel Ninja</span>
+                            </div>
+
+                            <div class="avatar-card" data-avatar="cat">
+                                <div class="avatar-svg-container">
+                                    <!-- Cat SVG -->
+                                    <svg viewBox="0 0 100 100" class="avatar-svg">
+                                        <defs>
+                                            <linearGradient id="cat-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" stop-color="#f857a6" />
+                                                <stop offset="100%" stop-color="#ff5858" />
+                                            </linearGradient>
+                                        </defs>
+                                        <!-- Ears -->
+                                        <polygon points="25,40 20,15 45,30" fill="url(#cat-grad)" />
+                                        <polygon points="75,40 80,15 55,30" fill="url(#cat-grad)" />
+                                        <polygon points="27,37 24,20 42,29" fill="#ffccd5" />
+                                        <polygon points="73,37 76,20 58,29" fill="#ffccd5" />
+                                        <!-- Head -->
+                                        <circle cx="50" cy="48" r="26" fill="url(#cat-grad)" />
+                                        <!-- Cyber Visor -->
+                                        <rect x="28" y="38" width="44" height="15" rx="7" fill="#a855f7" stroke="#ff007f" stroke-width="2" class="visor-glow" />
+                                        <line x1="28" y1="45" x2="72" y2="45" stroke="#ffffff" stroke-width="1" opacity="0.7" />
+                                        <!-- Snout/Mouth -->
+                                        <circle cx="50" cy="59" r="4" fill="#ffccd5" />
+                                        <path d="M47 62 Q50 65 50 62 Q50 65 53 62" stroke="#4a0404" stroke-width="2" fill="none" stroke-linecap="round" />
+                                        <!-- Whiskers -->
+                                        <line x1="20" y1="58" x2="10" y2="56" stroke="#fbcfe8" stroke-width="2" />
+                                        <line x1="20" y1="63" x2="8" y2="65" stroke="#fbcfe8" stroke-width="2" />
+                                        <line x1="80" y1="58" x2="90" y2="56" stroke="#fbcfe8" stroke-width="2" />
+                                        <line x1="80" y1="63" x2="92" y2="65" stroke="#fbcfe8" stroke-width="2" />
+                                        <!-- Body -->
+                                        <path d="M28 72 C28 66, 35 70, 50 70 C65 70, 72 66, 72 72 L76 90 L24 90 Z" fill="url(#cat-grad)" />
+                                        <!-- Collar -->
+                                        <rect x="40" y="72" width="20" height="4" rx="2" fill="#ff007f" />
+                                        <circle cx="50" cy="78" r="4" fill="#ffd700" />
+                                    </svg>
+                                </div>
+                                <span>Techno Cat</span>
+                            </div>
+
+                            <div class="avatar-card" data-avatar="owl">
+                                <div class="avatar-svg-container">
+                                    <!-- Owl SVG -->
+                                    <svg viewBox="0 0 100 100" class="avatar-svg">
+                                        <defs>
+                                            <linearGradient id="owl-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" stop-color="#11998e" />
+                                                <stop offset="100%" stop-color="#38ef7d" />
+                                            </linearGradient>
+                                        </defs>
+                                        <!-- Horns/Feathers -->
+                                        <polygon points="25,32 15,10 40,25" fill="url(#owl-grad)" />
+                                        <polygon points="75,32 85,10 60,25" fill="url(#owl-grad)" />
+                                        <!-- Head & Body combined -->
+                                        <rect x="25" y="22" width="50" height="58" rx="25" fill="url(#owl-grad)" />
+                                        <!-- Belly patch -->
+                                        <rect x="35" y="52" width="30" height="24" rx="15" fill="#f0fdf4" />
+                                        <!-- Belly feathers details -->
+                                        <path d="M42 60 Q45 57 48 60 M52 60 Q55 57 58 60 M47 68 Q50 65 53 68" stroke="#38ef7d" stroke-width="2" fill="none" />
+                                        <!-- Cyber Eyes (Visor-like circles) -->
+                                        <circle cx="39" cy="38" r="13" fill="#0f172a" stroke="#38ef7d" stroke-width="3" />
+                                        <circle cx="61" cy="38" r="13" fill="#0f172a" stroke="#38ef7d" stroke-width="3" />
+                                        <circle cx="39" cy="38" r="9" fill="#00ffcc" class="owl-eye-glow" />
+                                        <circle cx="61" cy="38" r="9" fill="#00ffcc" class="owl-eye-glow" />
+                                        <circle cx="39" cy="38" r="3" fill="#ffffff" />
+                                        <circle cx="61" cy="38" r="3" fill="#ffffff" />
+                                        <!-- Beak -->
+                                        <polygon points="50,44 46,52 54,52" fill="#f59e0b" />
+                                        <!-- Cyber Headset band -->
+                                        <path d="M28 26 Q50 18 72 26" stroke="#00ffcc" stroke-width="3" fill="none" opacity="0.6" />
+                                        <!-- Wings -->
+                                        <path d="M23 40 C15 50, 15 70, 26 76" stroke="url(#owl-grad)" stroke-width="6" fill="none" stroke-linecap="round" />
+                                        <path d="M77 40 C85 50, 85 70, 74 76" stroke="url(#owl-grad)" stroke-width="6" fill="none" stroke-linecap="round" />
+                                    </svg>
+                                </div>
+                                <span>Cyber Owl</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="btn-start" class="btn btn-primary btn-glow">ENTER TRAINING QUEST</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= LOBBY (HQ DASHBOARD) ================= -->
+        <section id="screen-lobby" class="screen">
+            <!-- HQ Header Panel -->
+            <div class="card glassmorphic header-card">
+                <div class="user-profile-header">
+                    <div id="lobby-avatar" class="profile-avatar-container"></div>
+                    <div class="profile-text">
+                        <span class="rank-label">ACADEMY CADET</span>
+                        <h2 id="lobby-cadet-name">Agent Sparky</h2>
+                    </div>
+                </div>
+                <div class="lobby-stats">
+                    <div class="stat-box">
+                        <span class="stat-label">TOTAL SCORE</span>
+                        <span id="lobby-score" class="stat-value text-glow">0000</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">RATING</span>
+                        <span id="lobby-rank" class="stat-value text-glow-green">Novice</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Badges Panel -->
+            <div class="card glassmorphic badges-card">
+                <h3>Earned Cyber Badges</h3>
+                <div class="badges-row">
+                    <div class="badge-item locked" id="badge-social" title="Complete Social Media Jungle">
+                        <div class="badge-icon-wrapper">
+                            <svg viewBox="0 0 100 100" class="badge-svg">
+                                <circle cx="50" cy="50" r="45" fill="#1e1b4b" stroke="#4338ca" stroke-width="3"/>
+                                <path d="M50 20 L75 32 L75 58 C75 73, 62 82, 50 85 C38 82, 25 73, 25 58 L25 32 Z" fill="#4f46e5"/>
+                                <!-- Cyber lock inside shield -->
+                                <rect x="40" y="47" width="20" height="15" rx="3" fill="#a5b4fc" />
+                                <path d="M44 47 V42 C44 38, 56 38, 56 42 V47" stroke="#a5b4fc" stroke-width="3" fill="none" />
+                                <circle cx="50" cy="53" r="2" fill="#1e1b4b" />
+                            </svg>
+                        </div>
+                        <span>Social Guardian</span>
+                    </div>
+
+                    <div class="badge-item locked" id="badge-device" title="Complete Lost Device Hunt">
+                        <div class="badge-icon-wrapper">
+                            <svg viewBox="0 0 100 100" class="badge-svg">
+                                <circle cx="50" cy="50" r="45" fill="#064e3b" stroke="#047857" stroke-width="3"/>
+                                <!-- Phone/Tablet frame -->
+                                <rect x="35" y="22" width="30" height="56" rx="6" fill="#10b981" />
+                                <rect x="39" y="28" width="22" height="42" rx="2" fill="#064e3b" />
+                                <!-- Radar waves -->
+                                <path d="M50 18 A 32 32 0 0 1 80 48" stroke="#34d399" stroke-width="3" fill="none" stroke-linecap="round" class="radar-wave" />
+                                <path d="M50 10 A 40 40 0 0 1 90 48" stroke="#059669" stroke-width="3" fill="none" stroke-linecap="round" class="radar-wave" />
+                                <!-- Checkmark -->
+                                <path d="M46 52 L49 55 L55 48" stroke="#34d399" stroke-width="3" fill="none" stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <span>Device Keeper</span>
+                    </div>
+
+                    <div class="badge-item locked" id="badge-call" title="Complete Scam Caller Patrol">
+                        <div class="badge-icon-wrapper">
+                            <svg viewBox="0 0 100 100" class="badge-svg">
+                                <circle cx="50" cy="50" r="45" fill="#78350f" stroke="#b45309" stroke-width="3"/>
+                                <!-- Phone receiver crossed out -->
+                                <path d="M30 35 C30 30, 40 25, 45 35 C47 40, 42 45, 47 53 C52 61, 60 58, 65 60 C75 65, 70 75, 65 75 C50 75, 30 55, 30 35 Z" fill="#d97706" />
+                                <!-- Red slash -->
+                                <line x1="20" y1="20" x2="80" y2="80" stroke="#ef4444" stroke-width="8" stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <span>Scam Buster</span>
+                    </div>
+
+                    <div class="badge-item locked" id="badge-transaction" title="Complete Fake Mall Raid">
+                        <div class="badge-icon-wrapper">
+                            <svg viewBox="0 0 100 100" class="badge-svg">
+                                <circle cx="50" cy="50" r="45" fill="#581c87" stroke="#6b21a8" stroke-width="3"/>
+                                <!-- Shopping cart with lock -->
+                                <path d="M25 30 H32 L40 60 H70 L78 35 H35" fill="none" stroke="#a855f7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                                <circle cx="43" cy="70" r="5" fill="#a855f7" />
+                                <circle cx="67" cy="70" r="5" fill="#a855f7" />
+                                <rect x="45" y="40" width="16" height="12" rx="2" fill="#ffd700" />
+                                <path d="M49 40 V36 C49 33, 57 33, 57 36 V40" stroke="#ffd700" stroke-width="2.5" fill="none" />
+                            </svg>
+                        </div>
+                        <span>Smart Shopper</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Missions Portals -->
+            <div class="lobby-missions-title">
+                <h3>Select Training Simulator</h3>
+                <p>Complete all 4 missions to earn your Cyber Shield Ranger certificate!</p>
+            </div>
+
+            <div class="missions-grid">
+                <!-- Mission 1 Card -->
+                <div class="portal-card glassmorphic mission-card" id="portal-mission-1" data-mission="1">
+                    <div class="portal-header">
+                        <span class="mission-number">MISSION 01</span>
+                        <span class="mission-status" id="status-m1">AVAILABLE</span>
+                    </div>
+                    <div class="portal-body">
+                        <h4 class="portal-title">The Social Media Jungle</h4>
+                        <p class="portal-desc">Step into the feed filter! Sort public posts and private chats, and block privacy leaks before scammers exploit them.</p>
+                        <div class="portal-footer">
+                            <span class="difficulty easy">EASY</span>
+                            <span class="rewards">+300 PTS</span>
+                        </div>
+                    </div>
+                    <div class="portal-glow"></div>
+                </div>
+
+                <!-- Mission 2 Card -->
+                <div class="portal-card glassmorphic mission-card locked-portal" id="portal-mission-2" data-mission="2">
+                    <div class="portal-header">
+                        <span class="mission-number">MISSION 02</span>
+                        <span class="mission-status" id="status-m2">LOCKED</span>
+                    </div>
+                    <div class="portal-body">
+                        <h4 class="portal-title">Lost Device Hunter</h4>
+                        <p class="portal-desc">A tablet goes missing in public! Order the emergency protocols to lock, track, and protect the device from snoops.</p>
+                        <div class="portal-footer">
+                            <span class="difficulty medium">MEDIUM</span>
+                            <span class="rewards">+400 PTS</span>
+                        </div>
+                    </div>
+                    <div class="portal-glow"></div>
+                </div>
+
+                <!-- Mission 3 Card -->
+                <div class="portal-card glassmorphic mission-card locked-portal" id="portal-mission-3" data-mission="3">
+                    <div class="portal-header">
+                        <span class="mission-number">MISSION 03</span>
+                        <span class="mission-status" id="status-m3">LOCKED</span>
+                    </div>
+                    <div class="portal-body">
+                        <h4 class="portal-title">Scam Phone Patrol</h4>
+                        <p class="portal-desc">Ringing alert! Take mock incoming phone calls, spot vishing tactics, and hang up on OTP grabbers.</p>
+                        <div class="portal-footer">
+                            <span class="difficulty medium">MEDIUM</span>
+                            <span class="rewards">+400 PTS</span>
+                        </div>
+                    </div>
+                    <div class="portal-glow"></div>
+                </div>
+
+                <!-- Mission 4 Card -->
+                <div class="portal-card glassmorphic mission-card locked-portal" id="portal-mission-4" data-mission="4">
+                    <div class="portal-header">
+                        <span class="mission-number">MISSION 04</span>
+                        <span class="mission-status" id="status-m4">LOCKED</span>
+                    </div>
+                    <div class="portal-body">
+                        <h4 class="portal-title">The Fake Mall Raid</h4>
+                        <p class="portal-desc">Go shopping for cool toys, and spot the cyber trap flags like unsecure HTTP, weird URLS, and unreal discounts.</p>
+                        <div class="portal-footer">
+                            <span class="difficulty hard">HARD</span>
+                            <span class="rewards">+500 PTS</span>
+                        </div>
+                    </div>
+                    <div class="portal-glow"></div>
+                </div>
+            </div>
+
+            <!-- Graduation/Claim Certificate Section (Visible when all missions are done) -->
+            <div id="graduation-box" class="card glassmorphic graduation-card hide">
+                <div class="grad-deco">🎓</div>
+                <h3>All Missions Complete!</h3>
+                <p>You have successfully mastered the cyber training simulators. You are ready to graduate!</p>
+                <button id="btn-go-graduation" class="btn btn-success btn-glow">CLAIM RANGER CERTIFICATE</button>
+            </div>
+        </section>
+
+        <!-- ================= MISSION 1: SOCIAL MEDIA JUNGLE ================= -->
+        <section id="screen-mission-1" class="screen">
+            <div class="mission-container">
+                <!-- Mission Topbar -->
+                <div class="mission-topbar">
+                    <button class="btn btn-secondary btn-back-lobby">← HQ</button>
+                    <div class="mission-title-center">
+                        <h2>The Social Media Jungle</h2>
+                    </div>
+                    <div class="mission-score-tracker">
+                        <span>Score:</span> <strong id="m1-score">0</strong>
+                    </div>
+                </div>
+
+                <div class="mission-layout">
+                    <!-- Sidebar Info / Tutorial -->
+                    <div class="card glassmorphic instruction-sidebar">
+                        <h3>Agent Guide</h3>
+                        <p>A post has appeared on your feed. Review it carefully!</p>
+                        <ul class="guide-bullets">
+                            <li><strong class="text-green">Safe:</strong> General creative posts, photos of pets, or talking about cool hobbies without specific details.</li>
+                            <li><strong class="text-amber">Oversharing:</strong> Sharing home address, school name, phone number, or holiday schedules.</li>
+                            <li><strong class="text-red">Report/Block:</strong> Suspicious links offering "free game coins", strangers asking for your location, or cyberbullies.</li>
+                        </ul>
+                        <div class="progress-bar-container">
+                            <span>Progress: <span id="m1-progress-text">1/4</span></span>
+                            <div class="progress-bar-bg"><div class="progress-bar-fill" id="m1-progress-fill"></div></div>
+                        </div>
+                    </div>
+
+                    <!-- Smartphone Simulator / Interaction Area -->
+                    <div class="simulator-panel">
+                        <div class="phone-frame">
+                            <div class="phone-notch"></div>
+                            <div class="phone-screen">
+                                <!-- Mock App Header -->
+                                <div class="mock-app-header">
+                                    <span class="app-logo">BuddyBook 🌐</span>
+                                    <span class="app-profile">👤</span>
+                                </div>
+                                
+                                <!-- Mock Post Feed -->
+                                <div class="feed-container" id="m1-feed-container">
+                                    <!-- Dynamic Post Rendered here -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Dialogue Response Buttons -->
+                        <div class="action-buttons-group flex-row">
+                            <button class="btn btn-action btn-action-safe" data-action="safe">🟢 SAFE TO SHARE</button>
+                            <button class="btn btn-action btn-action-overshare" data-action="overshare">🟡 OVERSHARING</button>
+                            <button class="btn btn-action btn-action-report" data-action="report">🔴 BLOCK & REPORT</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feedback Modal Popup -->
+            <div class="modal-overlay hide" id="m1-feedback-modal">
+                <div class="card glassmorphic modal-content">
+                    <div class="modal-icon" id="m1-modal-icon">🎉</div>
+                    <h3 id="m1-modal-title">Correct Decision!</h3>
+                    <p id="m1-modal-desc">Here is why that was correct...</p>
+                    <button class="btn btn-primary" id="m1-btn-next">CONTINUE MISSION</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= MISSION 2: LOST DEVICE HUNT ================= -->
+        <section id="screen-mission-2" class="screen">
+            <div class="mission-container">
+                <div class="mission-topbar">
+                    <button class="btn btn-secondary btn-back-lobby">← HQ</button>
+                    <div class="mission-title-center">
+                        <h2>Lost Device Locator</h2>
+                    </div>
+                    <div class="mission-score-tracker">
+                        <span>Score:</span> <strong id="m2-score">0</strong>
+                    </div>
+                </div>
+
+                <div class="mission-layout">
+                    <!-- Instruction Sidebar -->
+                    <div class="card glassmorphic instruction-sidebar">
+                        <h3>Agent Guide</h3>
+                        <p>Oh no! Your school tablet went missing in the city park. What should you do first, second, third, and fourth?</p>
+                        <p class="guide-tip"><strong>How to play:</strong> Click cards on the right to arrange them into steps 1 to 4 in the timeline on the left. Press "Reset" if you want to start over.</p>
+                        <div class="sequence-actions">
+                            <button class="btn btn-secondary" id="m2-btn-reset">Reset Layout</button>
+                            <button class="btn btn-success" id="m2-btn-verify">Verify Sequence</button>
+                        </div>
+                    </div>
+
+                    <!-- Sequence Matcher Gameboard -->
+                    <div class="simulator-panel scrollable-panel">
+                        <div class="sequence-gameboard">
+                            <!-- Timeline Slots -->
+                            <div class="timeline-slots">
+                                <div class="timeline-slot" data-slot="1">
+                                    <div class="slot-number">1</div>
+                                    <div class="slot-content" placeholder="Drop Step 1 Here">Empty Slot</div>
+                                </div>
+                                <div class="timeline-slot" data-slot="2">
+                                    <div class="slot-number">2</div>
+                                    <div class="slot-content" placeholder="Drop Step 2 Here">Empty Slot</div>
+                                </div>
+                                <div class="timeline-slot" data-slot="3">
+                                    <div class="slot-number">3</div>
+                                    <div class="slot-content" placeholder="Drop Step 3 Here">Empty Slot</div>
+                                </div>
+                                <div class="timeline-slot" data-slot="4">
+                                    <div class="slot-number">4</div>
+                                    <div class="slot-content" placeholder="Drop Step 4 Here">Empty Slot</div>
+                                </div>
+                            </div>
+
+                            <!-- Shuffled Cards -->
+                            <div class="cards-pile" id="m2-cards-pile">
+                                <!-- Cards will be dynamically loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Modal Popup for Mission 2 Second Phase -->
+            <div class="modal-overlay hide" id="m2-quiz-modal">
+                <div class="card glassmorphic modal-content wide-modal">
+                    <div class="modal-icon">🚨</div>
+                    <h3>Device Located! Bonus Scenario:</h3>
+                    <p class="quiz-question">The tracker shows your tablet is located at a street corner downtown. What is the safest recovery action?</p>
+                    <div class="quiz-options-list">
+                        <button class="btn btn-option" data-option="1">Go there alone immediately. You need your tablet back before it rains!</button>
+                        <button class="btn btn-option" data-option="2">Sneak out at night with a flashlight so you don't raise attention.</button>
+                        <button class="btn btn-option" data-option="3">Go with a parent or trusted adult. If it's with a stranger, ask the adult to help or call the police. Never confront a stranger.</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feedback Modal Popup -->
+            <div class="modal-overlay hide" id="m2-feedback-modal">
+                <div class="card glassmorphic modal-content">
+                    <div class="modal-icon" id="m2-modal-icon">🎉</div>
+                    <h3 id="m2-modal-title">Success!</h3>
+                    <p id="m2-modal-desc">Detailed explanation...</p>
+                    <button class="btn btn-primary" id="m2-btn-next">BACK TO HQ</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= MISSION 3: SCAM PHONE PATROL ================= -->
+        <section id="screen-mission-3" class="screen">
+            <div class="mission-container">
+                <div class="mission-topbar">
+                    <button class="btn btn-secondary btn-back-lobby">← HQ</button>
+                    <div class="mission-title-center">
+                        <h2>Scam Phone Patrol</h2>
+                    </div>
+                    <div class="mission-score-tracker">
+                        <span>Score:</span> <strong id="m3-score">0</strong>
+                    </div>
+                </div>
+
+                <div class="mission-layout">
+                    <!-- Instruction Sidebar -->
+                    <div class="card glassmorphic instruction-sidebar">
+                        <h3>Agent Guide</h3>
+                        <p>Scammers call posing as bank managers, game admins, or computer support technicians. They use urgency and fear to steal your passwords or OTPs (One-Time Passwords).</p>
+                        <ul class="guide-bullets">
+                            <li><strong>Rule #1:</strong> NEVER share code verification messages/OTPs.</li>
+                            <li><strong>Rule #2:</strong> NEVER download remote access apps on request.</li>
+                            <li><strong>Rule #3:</strong> Hang up immediately if they demand secrecy or threaten you.</li>
+                        </ul>
+                        <div class="progress-bar-container">
+                            <span>Phone Calls Cleared: <span id="m3-progress-text">0/2</span></span>
+                            <div class="progress-bar-bg"><div class="progress-bar-fill" id="m3-progress-fill"></div></div>
+                        </div>
+                    </div>
+
+                    <!-- Call Simulator Area -->
+                    <div class="simulator-panel">
+                        <!-- Ringing Screen View -->
+                        <div class="phone-frame call-simulator-frame">
+                            <div class="phone-notch"></div>
+                            <div class="phone-screen phone-call-screen" id="m3-phone-screen">
+                                <!-- Incoming Call Page -->
+                                <div class="incoming-call-view" id="m3-incoming-view">
+                                    <div class="caller-avatar-circle animate-pulse">📞</div>
+                                    <h3 class="caller-id" id="m3-caller-id">UNKNOWN NUMBER</h3>
+                                    <span class="call-type">Vishing Simulator Alert...</span>
+                                    
+                                    <div class="call-actions">
+                                        <button class="btn-call decline" id="m3-btn-decline">
+                                            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"></path>
+                                                <line x1="23" y1="2" x2="1" y2="24"></line>
+                                            </svg>
+                                        </button>
+                                        <button class="btn-call answer" id="m3-btn-answer">
+                                            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div class="call-labels">
+                                        <span>Decline</span>
+                                        <span>Answer</span>
+                                    </div>
+                                </div>
+
+                                <!-- Active Call Dialogue Page -->
+                                <div class="active-call-view hide" id="m3-active-view">
+                                    <div class="active-caller-header">
+                                        <span class="active-caller-name" id="m3-active-caller-name">Roblox Prize Unit</span>
+                                        <span class="call-duration" id="m3-call-timer">00:01</span>
+                                    </div>
+                                    <div class="chat-bubble-container" id="m3-chat-bubble-container">
+                                        <!-- Speech bubbles will load dynamically -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Dialogue choices area -->
+                        <div class="dialogue-choices-panel hide" id="m3-choices-panel">
+                            <!-- Dialogue buttons will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feedback Modal Popup -->
+            <div class="modal-overlay hide" id="m3-feedback-modal">
+                <div class="card glassmorphic modal-content">
+                    <div class="modal-icon" id="m3-modal-icon">🎉</div>
+                    <h3 id="m3-modal-title">Patrol Log updated</h3>
+                    <p id="m3-modal-desc">Detailed explanation...</p>
+                    <button class="btn btn-primary" id="m3-btn-next">NEXT SCENARIO</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= MISSION 4: FAKE MALL RAID ================= -->
+        <section id="screen-mission-4" class="screen">
+            <div class="mission-container">
+                <div class="mission-topbar">
+                    <button class="btn btn-secondary btn-back-lobby">← HQ</button>
+                    <div class="mission-title-center">
+                        <h2>The Fake Mall Raid</h2>
+                    </div>
+                    <div class="mission-score-tracker">
+                        <span>Score:</span> <strong id="m4-score">0</strong>
+                    </div>
+                </div>
+
+                <div class="mission-layout">
+                    <!-- Instruction Sidebar -->
+                    <div class="card glassmorphic instruction-sidebar">
+                        <h3>Agent Guide</h3>
+                        <p>We are shopping for a cool <strong>Cyber-Robo Companion</strong> toy. The official retail price is <strong>$50.00</strong>.</p>
+                        <p>Look at the store simulator on the right. Scammers build fake websites to steal credit cards!</p>
+                        <p class="guide-tip"><strong>Find the 4 Scam Red Flags</strong> on this suspicious website to disable the scam portal. Click on the suspicious details!</p>
+                        
+                        <!-- Red Flag Tracker Checklist -->
+                        <div class="red-flag-checklist">
+                            <div class="checklist-item" id="chk-url">
+                                <span class="chk-box">☐</span> <span>Insecure URL (HTTP vs HTTPS)</span>
+                            </div>
+                            <div class="checklist-item" id="chk-price">
+                                <span class="chk-box">☐</span> <span>Price too good to be true ($4.99 vs $50)</span>
+                            </div>
+                            <div class="checklist-item" id="chk-urgency">
+                                <span class="chk-box">☐</span> <span>Fake Urgency Timer ("Buy in 60s!")</span>
+                            </div>
+                            <div class="checklist-item" id="chk-payment">
+                                <span class="chk-box">☐</span> <span>Suspicious Payment Type (Gift Cards only)</span>
+                            </div>
+                        </div>
+
+                        <div class="mall-actions">
+                            <button class="btn btn-danger disabled" id="m4-btn-report" disabled>REPORT SITE AS SCAM</button>
+                        </div>
+                    </div>
+
+                    <!-- Web Browser Simulator Area -->
+                    <div class="simulator-panel scrollable-panel">
+                        <div class="browser-window">
+                            <!-- Browser Chrome Bar -->
+                            <div class="browser-address-bar">
+                                <div class="browser-dots">
+                                    <span></span><span></span><span></span>
+                                </div>
+                                <div class="address-input-wrapper flag-clickable" id="flag-url" title="Click URL to inspect">
+                                    <span class="lock-icon-open">🔓</span>
+                                    <span class="url-text">http://super-cheap-toys-robo.net/pay</span>
+                                </div>
+                            </div>
+
+                            <!-- Website Content -->
+                            <div class="website-viewport">
+                                <!-- Flashing Banner -->
+                                <div class="flashing-header-banner flag-clickable" id="flag-urgency" title="Click banner to inspect">
+                                    ⚡ FLASH SALE! BUY IN NEXT <span id="scam-timer">59</span> SECONDS OR ACCOUNT BANNED! ⚡
+                                </div>
+
+                                <div class="product-page-layout">
+                                    <div class="product-image-box">
+                                        <!-- Mini version of robot SVG -->
+                                        <svg viewBox="0 0 100 100" class="toy-svg animate-floating">
+                                            <rect x="25" y="25" width="50" height="40" rx="10" fill="#a855f7" />
+                                            <rect x="30" y="30" width="40" height="25" rx="5" fill="#1e1b4b" />
+                                            <circle cx="42" cy="40" r="4" fill="#00ffff" />
+                                            <circle cx="58" cy="40" r="4" fill="#00ffff" />
+                                            <path d="M45 48 H55" stroke="#00ffff" stroke-width="3" />
+                                            <line x1="50" y1="25" x2="50" y2="15" stroke="#a855f7" stroke-width="4" />
+                                            <circle cx="50" cy="12" r="4" fill="#00ffff" />
+                                            <path d="M35 65 L65 65 L70 90 L30 90 Z" fill="#a855f7" />
+                                        </svg>
+                                    </div>
+                                    <div class="product-info-box">
+                                        <h2>Cyber-Robo Companion V2</h2>
+                                        <div class="price-section flag-clickable" id="flag-price" title="Click price to inspect">
+                                            <span class="original-price">$49.99</span>
+                                            <span class="scam-price">$4.99</span>
+                                            <span class="save-tag">SAVE 90%!</span>
+                                        </div>
+
+                                        <p class="scam-description">🔥 Best gift of the year! Free worldwide shipping. Trusted by millions of children. Buy now before stock expires! 🔥</p>
+
+                                        <!-- Payment Info Box -->
+                                        <div class="payment-method-box flag-clickable" id="flag-payment" title="Click payment methods to inspect">
+                                            <h4>🔒 SECURED CHECKOUT METHODS:</h4>
+                                            <p class="payment-warning-text">⚠️ Under temporary construction. We ONLY accept payments via **Roblox Gift Cards** or **Amazon Gift Cards**.</p>
+                                            <div class="giftcard-badges">
+                                                <span class="gc-badge roblox">Robux Card</span>
+                                                <span class="gc-badge amazon">Amazon Card</span>
+                                            </div>
+                                        </div>
+
+                                        <button class="btn btn-buy-scam" onclick="alert('System Blocked: Cyber Shield simulator prevents buying from untrusted sites. Find the red flags first!')">BUY NOW (DIRECT ORDER)</button>
+                                    </div>
+                                </div>
+
+                                <!-- Trust badge icons (Fake) -->
+                                <div class="trust-footer">
+                                    <span>⭐⭐⭐⭐⭐ (5.0 based on 10,000 bots)</span>
+                                    <span>100% Real Guarantee</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feedback Modal Popup -->
+            <div class="modal-overlay hide" id="m4-feedback-modal">
+                <div class="card glassmorphic modal-content">
+                    <div class="modal-icon" id="m4-modal-icon">🎉</div>
+                    <h3 id="m4-modal-title">Store Defeated</h3>
+                    <p id="m4-modal-desc">Detailed explanation...</p>
+                    <button class="btn btn-primary" id="m4-btn-next">RETURN TO HQ</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= CERTIFICATE SCREEN ================= -->
+        <section id="screen-certificate" class="screen">
+            <div class="card glassmorphic certificate-card">
+                <h1 class="glow-text">CONGRATULATIONS, RANGER!</h1>
+                <p class="certificate-subtitle">You have successfully graduated from the Cyber Shield Academy!</p>
+
+                <!-- Certificate Canvas (Hidden behind a beautiful card representation) -->
+                <div class="certificate-preview-container">
+                    <div class="certificate-glow-border">
+                        <canvas id="certificate-canvas" width="800" height="560"></canvas>
+                    </div>
+                </div>
+
+                <div class="takeaways-list-container">
+                    <h3>Your Cyber Shield Rulebook 🛡️</h3>
+                    <div class="rules-grid">
+                        <div class="rule-card">
+                            <span class="rule-num">1</span>
+                            <h4>Guard Privacy</h4>
+                            <p>Never share phone numbers, addresses, school names, or travel plans publicly.</p>
+                        </div>
+                        <div class="rule-card">
+                            <span class="rule-num">2</span>
+                            <h4>Protect Devices</h4>
+                            <p>Set secure PINs, enable trackers, and know how to remotely lock or wipe devices.</p>
+                        </div>
+                        <div class="rule-card">
+                            <span class="rule-num">3</span>
+                            <h4>Silence Scammers</h4>
+                            <p>Never share verification codes/OTPs. Hang up on urgent, pushy callers demanding secrecy.</p>
+                        </div>
+                        <div class="rule-card">
+                            <span class="rule-num">4</span>
+                            <h4>Shop Safely</h4>
+                            <p>Buy only from secure HTTPS websites. Spot red flags like too-good-to-be-true prices and gift card payments.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="certificate-actions">
+                    <button class="btn btn-primary btn-glow" id="btn-download-cert">💾 DOWNLOAD CERTIFICATE</button>
+                    <button class="btn btn-secondary" id="btn-restart-game">🔄 TRAIN NEW CADET</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- App Logic Script -->
+    <script src="app.js?v=1.0.2"></script>
+</body>
+</html>

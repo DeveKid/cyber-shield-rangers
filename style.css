@@ -1,0 +1,2075 @@
+/* ==========================================================================
+   CYBER SHIELD RANGERS - STYLESHEET
+   ========================================================================== */
+
+/* --- Custom Variables & Theme Tokens --- */
+:root {
+    --bg-dark: hsl(222, 47%, 9%);
+    --bg-card: hsla(223, 47%, 14%, 0.65);
+    --bg-card-hover: hsla(223, 47%, 18%, 0.8);
+    --border-color: hsla(220, 50%, 50%, 0.15);
+    --border-glow: hsla(180, 100%, 50%, 0.3);
+    
+    /* Neon Accents */
+    --neon-cyan: hsl(180, 100%, 50%);
+    --neon-purple: hsl(270, 100%, 60%);
+    --neon-green: hsl(145, 100%, 45%);
+    --neon-amber: hsl(38, 100%, 50%);
+    --neon-red: hsl(0, 100%, 60%);
+    
+    /* Dark Text Colors */
+    --text-primary: hsl(210, 40%, 98%);
+    --text-secondary: hsl(215, 20%, 65%);
+    --text-muted: hsl(215, 15%, 45%);
+    
+    /* Font Families */
+    --font-header: 'Space Grotesk', sans-serif;
+    --font-body: 'Outfit', sans-serif;
+}
+
+/* --- Resets --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.5;
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- Canvas Backgrounds --- */
+#bg-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -2;
+    pointer-events: none;
+}
+
+#confetti-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 100;
+    pointer-events: none;
+}
+
+/* --- Audio Toggle Button --- */
+.sound-control {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 99;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    color: var(--neon-cyan);
+    box-shadow: 0 4px 15px rgba(0, 242, 254, 0.15);
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.sound-control:hover {
+    transform: scale(1.1);
+    color: var(--text-primary);
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 15px var(--neon-cyan);
+}
+
+.sound-control.muted {
+    color: var(--text-muted);
+    box-shadow: none;
+}
+
+.speaker-icon {
+    width: 24px;
+    height: 24px;
+}
+
+/* --- Main Layout --- */
+#game-container {
+    width: 92%;
+    max-width: 1100px;
+    min-height: 85vh;
+    margin: 40px auto;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Screen Transitions --- */
+.screen {
+    display: none;
+    opacity: 0;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    transform: translateY(15px);
+    width: 100%;
+    flex: 1;
+}
+
+.screen.active {
+    display: flex;
+    flex-direction: column;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- Glassmorphism UI Components --- */
+.glassmorphic {
+    background: var(--bg-card);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card {
+    padding: 30px;
+    margin-bottom: 25px;
+}
+
+/* --- General Text Styles & Neon Glows --- */
+.glow-text {
+    font-family: var(--font-header);
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0px 0px 8px rgba(0, 242, 254, 0.3));
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-header);
+    font-weight: 700;
+}
+
+.text-glow {
+    color: var(--neon-cyan);
+    text-shadow: 0 0 10px rgba(0, 242, 254, 0.6);
+}
+
+.text-glow-green {
+    color: var(--neon-green);
+    text-shadow: 0 0 10px rgba(0, 255, 128, 0.6);
+}
+
+.text-green { color: var(--neon-green); }
+.text-amber { color: var(--neon-amber); }
+.text-red { color: var(--neon-red); }
+
+/* --- Buttons System --- */
+.btn {
+    font-family: var(--font-header);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--neon-cyan) 0%, hsl(200, 100%, 50%) 100%);
+    color: var(--bg-dark);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px var(--neon-cyan);
+}
+
+.btn-secondary {
+    background: hsla(220, 20%, 20%, 0.6);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+    background: hsla(220, 20%, 25%, 0.8);
+    border-color: var(--text-secondary);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, var(--neon-green) 0%, hsl(150, 100%, 35%) 100%);
+    color: var(--bg-dark);
+}
+
+.btn-success:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px var(--neon-green);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, var(--neon-red) 0%, hsl(355, 100%, 45%) 100%);
+    color: var(--text-primary);
+}
+
+.btn-danger:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px var(--neon-red);
+}
+
+.btn-danger:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.btn-glow {
+    animation: neon-pulse 2s infinite alternate;
+}
+
+/* ==========================================================================
+   WELCOME SCREEN SPECIFICS
+   ========================================================================== */
+
+.welcome-card {
+    text-align: center;
+    max-width: 680px;
+    margin: 20px auto;
+    padding: 0 0 35px 0;
+    overflow: hidden;
+}
+
+.banner-wrapper {
+    position: relative;
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+}
+
+.welcome-banner {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.banner-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent 30%, var(--bg-dark) 98%);
+}
+
+.game-title {
+    font-size: 38px;
+    margin: 20px 0 5px 0;
+}
+
+.game-subtitle {
+    color: var(--text-secondary);
+    font-size: 16px;
+    padding: 0 30px;
+    margin-bottom: 30px;
+}
+
+.setup-form {
+    padding: 0 40px;
+    text-align: left;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 25px;
+}
+
+.input-group label {
+    font-family: var(--font-header);
+    font-size: 14px;
+    color: var(--neon-cyan);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.input-group input {
+    background: rgba(15, 23, 42, 0.5);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 15px;
+    font-size: 16px;
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    transition: all 0.3s ease;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 10px rgba(0, 242, 254, 0.2);
+}
+
+.input-error {
+    color: var(--neon-red);
+    font-size: 12px;
+    margin-top: 5px;
+    display: none;
+}
+
+/* --- Avatar Picker Grid --- */
+.avatar-selection-wrapper label {
+    font-family: var(--font-header);
+    font-size: 14px;
+    color: var(--neon-cyan);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    display: block;
+}
+
+.avatar-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.avatar-card {
+    background: rgba(15, 23, 42, 0.4);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 10px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.avatar-card:hover {
+    transform: translateY(-4px);
+    border-color: hsla(270, 100%, 60%, 0.4);
+    box-shadow: 0 4px 15px rgba(168, 85, 247, 0.15);
+}
+
+.avatar-card.selected {
+    border-color: var(--neon-cyan);
+    background: rgba(0, 242, 254, 0.08);
+    box-shadow: 0 0 20px rgba(0, 242, 254, 0.25);
+}
+
+.avatar-svg-container {
+    width: 64px;
+    height: 64px;
+}
+
+.avatar-svg {
+    width: 100%;
+    height: 100%;
+}
+
+.avatar-card span {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.avatar-card.selected span {
+    color: var(--neon-cyan);
+}
+
+#btn-start {
+    width: 100%;
+}
+
+/* ==========================================================================
+   LOBBY (HQ DASHBOARD) SPECIFICS
+   ========================================================================== */
+
+/* --- Header Profile Card --- */
+.header-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+}
+
+.user-profile-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.profile-avatar-container {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: rgba(15, 23, 42, 0.5);
+    border: 2px solid var(--neon-cyan);
+    box-shadow: 0 0 15px rgba(0, 242, 254, 0.3);
+    padding: 3px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.profile-text .rank-label {
+    font-family: var(--font-header);
+    font-size: 11px;
+    color: var(--neon-cyan);
+    letter-spacing: 2px;
+}
+
+.profile-text h2 {
+    font-size: 24px;
+}
+
+.lobby-stats {
+    display: flex;
+    gap: 30px;
+}
+
+.stat-box {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-label {
+    font-family: var(--font-header);
+    font-size: 11px;
+    color: var(--text-secondary);
+    letter-spacing: 1px;
+}
+
+.stat-value {
+    font-family: var(--font-header);
+    font-size: 24px;
+    font-weight: 700;
+}
+
+/* --- Badges Display Section --- */
+.badges-card {
+    text-align: center;
+}
+
+.badges-card h3 {
+    margin-bottom: 20px;
+    font-size: 18px;
+    color: var(--text-primary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.badges-row {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.badge-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 110px;
+    transition: all 0.3s ease;
+}
+
+.badge-icon-wrapper {
+    width: 80px;
+    height: 80px;
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.badge-svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 4px 10px rgba(0,0,0,0.3));
+}
+
+.badge-item.locked {
+    opacity: 0.25;
+    filter: grayscale(1);
+}
+
+.badge-item.unlocked .badge-icon-wrapper {
+    transform: scale(1.1) rotate(360deg);
+    filter: drop-shadow(0 0 15px var(--neon-cyan));
+}
+
+.badge-item.unlocked:nth-child(2) .badge-icon-wrapper {
+    filter: drop-shadow(0 0 15px var(--neon-green));
+}
+
+.badge-item.unlocked:nth-child(3) .badge-icon-wrapper {
+    filter: drop-shadow(0 0 15px var(--neon-amber));
+}
+
+.badge-item.unlocked:nth-child(4) .badge-icon-wrapper {
+    filter: drop-shadow(0 0 15px var(--neon-purple));
+}
+
+.badge-item span {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.badge-item.unlocked span {
+    color: var(--text-primary);
+}
+
+/* --- Missions Grid Portals --- */
+.lobby-missions-title {
+    margin: 20px 0 15px 0;
+    text-align: center;
+}
+
+.lobby-missions-title h3 {
+    font-size: 22px;
+    letter-spacing: 1px;
+}
+
+.lobby-missions-title p {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.missions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.portal-card {
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 25px;
+}
+
+.portal-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 20px;
+    border: 1px solid transparent;
+    background: linear-gradient(135deg, rgba(255,255,255,0.08), transparent) border-box;
+    -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+}
+
+.portal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.mission-number {
+    font-family: var(--font-header);
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--neon-cyan);
+}
+
+.mission-status {
+    font-family: var(--font-header);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: rgba(0, 242, 254, 0.1);
+    color: var(--neon-cyan);
+    border: 1px solid rgba(0, 242, 254, 0.2);
+}
+
+.portal-title {
+    font-size: 20px;
+    margin-bottom: 10px;
+    color: var(--text-primary);
+}
+
+.portal-desc {
+    color: var(--text-secondary);
+    font-size: 14px;
+    flex: 1;
+    margin-bottom: 20px;
+}
+
+.portal-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.difficulty {
+    font-family: var(--font-header);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+}
+
+.difficulty.easy {
+    background: rgba(0, 255, 128, 0.1);
+    color: var(--neon-green);
+}
+
+.difficulty.medium {
+    background: rgba(255, 160, 0, 0.1);
+    color: var(--neon-amber);
+}
+
+.difficulty.hard {
+    background: rgba(255, 0, 80, 0.1);
+    color: var(--neon-red);
+}
+
+.rewards {
+    font-family: var(--font-header);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--neon-purple);
+}
+
+/* --- Portal Hover & Glow effects --- */
+.portal-card:hover {
+    transform: translateY(-5px);
+    background: var(--bg-card-hover);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+}
+
+.portal-card:hover .portal-glow {
+    opacity: 0.15;
+}
+
+.portal-glow {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background: var(--neon-cyan);
+    filter: blur(80px);
+    border-radius: 50%;
+    top: -50px;
+    right: -50px;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+}
+
+#portal-mission-2:hover .portal-glow { background: var(--neon-green); }
+#portal-mission-3:hover .portal-glow { background: var(--neon-amber); }
+#portal-mission-4:hover .portal-glow { background: var(--neon-purple); }
+
+/* --- Locked Portal State --- */
+.locked-portal {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.locked-portal:hover {
+    transform: none !important;
+    background: var(--bg-card) !important;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45) !important;
+}
+
+.locked-portal .portal-glow {
+    display: none;
+}
+
+.locked-portal .mission-status {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-muted);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.locked-portal .mission-number {
+    color: var(--text-muted);
+}
+
+/* --- Graduation Box --- */
+.graduation-card {
+    text-align: center;
+    border-color: var(--neon-green);
+    box-shadow: 0 0 25px rgba(0, 255, 128, 0.15);
+    padding: 35px 30px;
+    margin-top: 10px;
+    animation: bounce-alert 1.5s infinite alternate;
+}
+
+.grad-deco {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+.graduation-card h3 {
+    font-size: 24px;
+    color: var(--neon-green);
+    margin-bottom: 10px;
+}
+
+.graduation-card p {
+    color: var(--text-secondary);
+    font-size: 15px;
+    margin-bottom: 25px;
+}
+
+/* ==========================================================================
+   MISSION SIMULATORS SYSTEM (COMMON)
+   ========================================================================== */
+
+.mission-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 80vh;
+}
+
+.mission-topbar {
+    display: grid;
+    grid-template-columns: 100px 1fr 150px;
+    align-items: center;
+    margin-bottom: 25px;
+    background: var(--bg-card);
+    padding: 15px 25px;
+    border-radius: 15px;
+    border: 1px solid var(--border-color);
+}
+
+.mission-title-center {
+    text-align: center;
+}
+
+.mission-title-center h2 {
+    font-size: 22px;
+    letter-spacing: 1px;
+    background: linear-gradient(90deg, var(--neon-cyan), var(--text-primary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.mission-score-tracker {
+    text-align: right;
+    font-family: var(--font-header);
+    font-size: 18px;
+}
+
+.mission-score-tracker strong {
+    color: var(--neon-cyan);
+    text-shadow: 0 0 10px rgba(0, 242, 254, 0.4);
+}
+
+.mission-layout {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 30px;
+    flex: 1;
+}
+
+/* --- Instruction Sidebar --- */
+.instruction-sidebar {
+    height: fit-content;
+    padding: 25px;
+}
+
+.instruction-sidebar h3 {
+    font-size: 18px;
+    color: var(--neon-cyan);
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+}
+
+.instruction-sidebar p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 15px;
+}
+
+.guide-bullets {
+    list-style: none;
+    font-size: 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.guide-bullets li {
+    position: relative;
+    padding-left: 15px;
+}
+
+.guide-bullets li::before {
+    content: '▪';
+    position: absolute;
+    left: 0;
+    color: var(--neon-cyan);
+}
+
+.guide-tip {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 12px;
+    border-radius: 8px;
+    border-left: 3px solid var(--neon-purple);
+    font-style: italic;
+}
+
+/* --- Sidebar Progress bar --- */
+.progress-bar-container {
+    margin-top: 20px;
+}
+
+.progress-bar-container span {
+    font-family: var(--font-header);
+    font-size: 11px;
+    color: var(--text-secondary);
+    display: block;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+}
+
+.progress-bar-bg {
+    width: 100%;
+    height: 8px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+    border-radius: 4px;
+    transition: width 0.4s ease;
+}
+
+/* --- Simulator Panel Area --- */
+.simulator-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15, 23, 42, 0.3);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 30px;
+    position: relative;
+}
+
+.scrollable-panel {
+    display: block;
+    overflow-y: auto;
+    max-height: 65vh;
+}
+
+/* ==========================================================================
+   MISSION 1: SOCIAL MEDIA JUNGLE SPECIFICS
+   ========================================================================== */
+
+/* --- Phone Frame Simulator --- */
+.phone-frame {
+    width: 320px;
+    height: 520px;
+    background: #090d16;
+    border: 10px solid #1e293b;
+    border-radius: 42px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.8), 0 0 0 2px hsla(215, 20%, 30%, 0.4);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+.phone-notch {
+    width: 120px;
+    height: 18px;
+    background: #1e293b;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+    z-index: 10;
+}
+
+.phone-screen {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    padding-top: 18px; /* Offset for notch */
+    display: flex;
+    flex-direction: column;
+    background: #0f172a;
+}
+
+.mock-app-header {
+    background: #1e293b;
+    padding: 12px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.app-logo {
+    font-family: var(--font-header);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--neon-cyan);
+}
+
+.app-profile {
+    font-size: 14px;
+}
+
+.feed-container {
+    flex: 1;
+    overflow-y: auto;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* --- Social Feed Post Mockup --- */
+.mock-post {
+    background: #1e293b;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+    animation: fade-in 0.3s ease;
+}
+
+.post-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    padding-bottom: 8px;
+}
+
+.poster-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #3b82f6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.poster-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.poster-name {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.post-time {
+    font-size: 10px;
+    color: var(--text-muted);
+}
+
+.post-content {
+    font-size: 13.5px;
+    margin-bottom: 12px;
+    white-space: pre-line;
+}
+
+.post-image-placeholder {
+    width: 100%;
+    height: 130px;
+    background: linear-gradient(135deg, #1e3a8a, #4c1d95);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 10px;
+    gap: 8px;
+}
+
+.post-image-placeholder svg {
+    width: 32px;
+    height: 32px;
+    color: var(--neon-cyan);
+}
+
+.post-footer {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-secondary);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding-top: 8px;
+}
+
+/* --- Action Control Groups --- */
+.action-buttons-group {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    max-width: 580px;
+    justify-content: center;
+}
+
+.flex-row {
+    flex-direction: row;
+}
+
+.btn-action {
+    font-size: 13px;
+    padding: 12px 18px;
+    border: 1px solid transparent;
+    background: var(--bg-card);
+    color: var(--text-primary);
+}
+
+.btn-action-safe:hover {
+    border-color: var(--neon-green);
+    box-shadow: 0 0 12px rgba(0, 255, 128, 0.25);
+    background: rgba(0, 255, 128, 0.05);
+}
+
+.btn-action-overshare:hover {
+    border-color: var(--neon-amber);
+    box-shadow: 0 0 12px rgba(255, 160, 0, 0.25);
+    background: rgba(255, 160, 0, 0.05);
+}
+
+.btn-action-report:hover {
+    border-color: var(--neon-red);
+    box-shadow: 0 0 12px rgba(255, 0, 80, 0.25);
+    background: rgba(255, 0, 80, 0.05);
+}
+
+/* ==========================================================================
+   MISSION 2: LOST DEVICE LOCATOR SPECIFICS
+   ========================================================================== */
+
+.sequence-gameboard {
+    display: flex;
+    gap: 25px;
+    width: 100%;
+    align-items: stretch;
+}
+
+.timeline-slots {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    flex: 1;
+}
+
+.timeline-slot {
+    display: flex;
+    background: rgba(15,23,42,0.6);
+    border: 2px dashed rgba(255,255,255,0.1);
+    border-radius: 12px;
+    min-height: 85px;
+    align-items: center;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.timeline-slot.highlighted {
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 10px rgba(0, 242, 254, 0.15);
+}
+
+.slot-number {
+    width: 48px;
+    height: 100%;
+    background: rgba(255,255,255,0.03);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: var(--font-header);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+}
+
+.timeline-slot.filled .slot-number {
+    color: var(--neon-cyan);
+    background: rgba(0, 242, 254, 0.05);
+}
+
+.slot-content {
+    flex: 1;
+    padding: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.slot-content.has-card {
+    padding: 0;
+    color: var(--text-primary);
+}
+
+.cards-pile {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* --- Sequence Game Cards --- */
+.seq-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 15px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.seq-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--neon-purple);
+    box-shadow: 0 4px 15px rgba(168, 85, 247, 0.2);
+}
+
+.seq-card-icon {
+    font-size: 28px;
+}
+
+.seq-card-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.seq-card-details h4 {
+    font-size: 14px;
+    color: var(--neon-purple);
+}
+
+.seq-card-details p {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+}
+
+/* --- Placement status inside timelines --- */
+.timeline-slot .seq-card {
+    border: none;
+    background: transparent;
+    width: 100%;
+    padding: 10px 15px;
+}
+
+.timeline-slot .seq-card:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.sequence-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
+    width: 100%;
+}
+
+.sequence-actions button {
+    width: 100%;
+}
+
+/* ==========================================================================
+   MISSION 3: SCAM PHONE PATROL SPECIFICS
+   ========================================================================== */
+
+.call-simulator-frame {
+    background: #000;
+}
+
+.phone-call-screen {
+    padding-top: 30px;
+}
+
+/* --- Incoming Screen --- */
+.incoming-call-view {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.caller-avatar-circle {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #3b82f6 0%, #1d4ed8 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 42px;
+    border: 3px solid rgba(255,255,255,0.15);
+    box-shadow: 0 0 25px rgba(59, 130, 246, 0.4);
+}
+
+.caller-id {
+    font-size: 22px;
+    font-weight: 700;
+    margin-top: 15px;
+}
+
+.call-type {
+    font-size: 12px;
+    color: var(--neon-amber);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.call-actions {
+    display: flex;
+    justify-content: space-around;
+    gap: 50px;
+    width: 100%;
+    margin-top: 50px;
+}
+
+.btn-call {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    transition: all 0.3s ease;
+}
+
+.btn-call.answer {
+    background: #10b981;
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+}
+
+.btn-call.answer:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px #10b981;
+}
+
+.btn-call.decline {
+    background: #ef4444;
+    box-shadow: 0 0 15px rgba(239, 68, 68, 0.4);
+}
+
+.btn-call.decline:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px #ef4444;
+}
+
+.call-labels {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    padding: 0 35px;
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-top: -15px;
+}
+
+/* --- Active Call View --- */
+.active-call-view {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: #090d16;
+}
+
+.active-caller-header {
+    background: rgba(15,23,42,0.8);
+    padding: 15px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.active-caller-name {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--neon-cyan);
+}
+
+.call-duration {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.chat-bubble-container {
+    flex: 1;
+    overflow-y: auto;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* --- Chat bubbles --- */
+.bubble {
+    max-width: 80%;
+    padding: 10px 14px;
+    border-radius: 16px;
+    font-size: 12.5px;
+    line-height: 1.4;
+    position: relative;
+    word-break: break-word;
+    animation: slide-up 0.25s ease-out;
+}
+
+.bubble.incoming {
+    background: #1e293b;
+    color: var(--text-primary);
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+}
+
+.bubble.outgoing {
+    background: var(--neon-cyan);
+    color: var(--bg-dark);
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+    font-weight: 600;
+}
+
+/* --- Choices Selector Panel --- */
+.dialogue-choices-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    max-width: 580px;
+    margin-top: 10px;
+}
+
+.btn-dialogue-choice {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-dialogue-choice:hover {
+    background: rgba(0, 242, 254, 0.08);
+    border-color: var(--neon-cyan);
+    transform: translateX(4px);
+}
+
+/* ==========================================================================
+   MISSION 4: THE FAKE MALL RAID SPECIFICS
+   ========================================================================== */
+
+/* --- Simulated Browser Window --- */
+.browser-window {
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #111827;
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.browser-address-bar {
+    background: #1f2937;
+    padding: 8px 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.browser-dots {
+    display: flex;
+    gap: 6px;
+}
+
+.browser-dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+}
+
+.address-input-wrapper {
+    flex: 1;
+    background: #111827;
+    border-radius: 6px;
+    padding: 6px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--neon-red); /* Unsecure URL text */
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.address-input-wrapper:hover {
+    background: rgba(255,0,80,0.05);
+}
+
+.lock-icon-open {
+    font-size: 12px;
+}
+
+/* --- Clicking Red Flags Visual System --- */
+.flag-clickable {
+    position: relative;
+    border: 1px solid transparent;
+}
+
+.flag-clickable::after {
+    content: '?';
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 18px;
+    height: 18px;
+    background: var(--neon-amber);
+    color: #000;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 10px;
+    font-weight: 800;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.flag-clickable:hover::after {
+    opacity: 0.8;
+}
+
+/* Spotted State */
+.flag-clickable.spotted {
+    border: 2px dashed var(--neon-amber) !important;
+    animation: flash-border 1.5s infinite;
+    background: rgba(255, 160, 0, 0.08) !important;
+}
+
+.flag-clickable.spotted::after {
+    content: '✓' !important;
+    background: var(--neon-green) !important;
+    opacity: 1 !important;
+}
+
+/* --- Scam Web Contents --- */
+.website-viewport {
+    background: #fff;
+    color: #333;
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+}
+
+.flashing-header-banner {
+    background: #ef4444;
+    color: #fff;
+    padding: 6px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    animation: flash-red-banner 1.2s infinite;
+    cursor: pointer;
+}
+
+.product-page-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 20px;
+    flex: 1;
+}
+
+.product-image-box {
+    background: #f3f4f6;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #e5e7eb;
+}
+
+.toy-svg {
+    width: 120px;
+    height: 120px;
+}
+
+.product-info-box {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.product-info-box h2 {
+    font-size: 18px;
+    color: #111827;
+    font-family: var(--font-body);
+}
+
+.price-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+.original-price {
+    text-decoration: line-through;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.scam-price {
+    color: #dc2626;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.save-tag {
+    background: #fee2e2;
+    color: #dc2626;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.scam-description {
+    font-size: 12.5px;
+    color: #4b5563;
+    line-height: 1.4;
+}
+
+.payment-method-box {
+    border: 1px dashed #d1d5db;
+    border-radius: 8px;
+    padding: 10px 12px;
+    background: #fbfbfb;
+    cursor: pointer;
+}
+
+.payment-method-box h4 {
+    font-size: 11px;
+    color: #374151;
+    margin-bottom: 5px;
+}
+
+.payment-warning-text {
+    font-size: 10.5px;
+    color: #b45309;
+    margin-bottom: 8px;
+}
+
+.giftcard-badges {
+    display: flex;
+    gap: 8px;
+}
+
+.gc-badge {
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #fff;
+    padding: 3px 8px;
+    border-radius: 4px;
+}
+
+.gc-badge.roblox { background: #dc2626; }
+.gc-badge.amazon { background: #ff9900; }
+
+.btn-buy-scam {
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    font-size: 13.5px;
+}
+
+.trust-footer {
+    border-top: 1px solid #e5e7eb;
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: #9ca3af;
+}
+
+/* --- Flag Tracker Checklist --- */
+.red-flag-checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 15px 0;
+}
+
+.checklist-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.checklist-item.spotted-item {
+    color: var(--neon-green);
+}
+
+.checklist-item.spotted-item .chk-box {
+    color: var(--neon-green);
+    font-weight: 700;
+}
+
+.mall-actions {
+    margin-top: 15px;
+}
+
+/* ==========================================================================
+   MODALS AND POPUPS
+   ========================================================================== */
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.75);
+    z-index: 101;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    backdrop-filter: blur(8px);
+}
+
+.modal-overlay.hide {
+    display: none;
+}
+
+.modal-content {
+    max-width: 480px;
+    width: 100%;
+    text-align: center;
+    padding: 40px 30px;
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 35px rgba(0, 242, 254, 0.15);
+    transform: scale(0.9);
+    animation: scale-up 0.3s forwards cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.wide-modal {
+    max-width: 580px;
+}
+
+.modal-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.modal-content h3 {
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.modal-content p {
+    color: var(--text-secondary);
+    font-size: 14.5px;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+/* Modal Option Lists for Quiz Modals */
+.quiz-question {
+    font-size: 15.5px !important;
+    font-weight: 600;
+    color: var(--text-primary) !important;
+}
+
+.quiz-options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+}
+
+.btn-option {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 12px 15px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    text-align: left;
+    cursor: pointer;
+    line-height: 1.4;
+    transition: all 0.2s ease;
+}
+
+.btn-option:hover {
+    background: rgba(0, 242, 254, 0.05);
+    border-color: var(--neon-cyan);
+}
+
+/* ==========================================================================
+   CERTIFICATE GRADUATION SPECIFICS
+   ========================================================================== */
+
+.certificate-card {
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.certificate-subtitle {
+    color: var(--text-secondary);
+    margin-bottom: 30px;
+}
+
+/* --- Certificate Frame Glow --- */
+.certificate-preview-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 40px;
+    max-width: 100%;
+}
+
+.certificate-glow-border {
+    padding: 10px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+    box-shadow: 0 0 25px rgba(168, 85, 247, 0.25);
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+#certificate-canvas {
+    border-radius: 6px;
+    background: hsl(223, 47%, 9%);
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* --- Tip Cards Grid --- */
+.takeaways-list-container {
+    margin-bottom: 40px;
+    text-align: left;
+}
+
+.takeaways-list-container h3 {
+    text-align: center;
+    font-size: 20px;
+    margin-bottom: 25px;
+    color: var(--neon-cyan);
+}
+
+.rules-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.rule-card {
+    background: rgba(15,23,42,0.5);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.rule-num {
+    width: 32px;
+    height: 32px;
+    background: var(--neon-purple);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: var(--font-header);
+    font-weight: 700;
+    font-size: 15px;
+    color: #fff;
+    margin-bottom: 12px;
+}
+
+.rule-card h4 {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.rule-card p {
+    font-size: 11.5px;
+    color: var(--text-secondary);
+    line-height: 1.4;
+}
+
+.certificate-actions {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* --- Common UI utilities --- */
+.hide {
+    display: none !important;
+}
+
+/* ==========================================================================
+   ANIMATIONS
+   ========================================================================== */
+
+@keyframes neon-pulse {
+    0% {
+        box-shadow: 0 0 10px rgba(0, 242, 254, 0.2);
+    }
+    100% {
+        box-shadow: 0 0 25px rgba(0, 242, 254, 0.7);
+    }
+}
+
+@keyframes bounce-alert {
+    0% {
+        transform: translateY(0);
+    }
+    100% {
+        transform: translateY(-4px);
+    }
+}
+
+@keyframes flash-red-banner {
+    0%, 100% { background: #ef4444; }
+    50% { background: #b91c1c; }
+}
+
+@keyframes flash-border {
+    0%, 100% { border-color: var(--neon-amber); box-shadow: 0 0 10px rgba(255, 160, 0, 0.2); }
+    50% { border-color: #ffd700; box-shadow: 0 0 20px rgba(255, 215, 0, 0.6); }
+}
+
+@keyframes fade-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scale-up {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes slide-up {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.animate-pulse {
+    animation: button-pulse 1.5s infinite;
+}
+
+@keyframes button-pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.animate-floating {
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+/* Call vibration effect */
+.shake-element {
+    animation: shake 0.5s infinite;
+}
+
+@keyframes shake {
+    0% { transform: translate(1px, 1px) rotate(0deg); }
+    10% { transform: translate(-1px, -2px) rotate(-1deg); }
+    20% { transform: translate(-3px, 0px) rotate(1deg); }
+    30% { transform: translate(0px, 2px) rotate(0deg); }
+    40% { transform: translate(1px, -1px) rotate(1deg); }
+    50% { transform: translate(-1px, 2px) rotate(-1deg); }
+    60% { transform: translate(-3px, 1px) rotate(0deg); }
+    70% { transform: translate(2px, 1px) rotate(-1deg); }
+    80% { transform: translate(-1px, -1px) rotate(1deg); }
+    90% { transform: translate(2px, 2px) rotate(0deg); }
+    100% { transform: translate(1px, -2px) rotate(-1deg); }
+}
+
+/* Eye glowing mini-animations */
+.eye-glow {
+    filter: drop-shadow(0 0 4px #00ffcc);
+}
+.visor-glow {
+    filter: drop-shadow(0 0 6px rgba(59, 130, 246, 0.8));
+}
+.owl-eye-glow {
+    filter: drop-shadow(0 0 5px #00ffcc);
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (MEDIA QUERIES)
+   ========================================================================== */
+
+@media (max-width: 900px) {
+    #game-container {
+        margin: 15px auto;
+        min-height: auto;
+    }
+
+    .mission-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .header-card {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+        padding: 20px;
+    }
+
+    .lobby-stats {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .missions-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .rules-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sequence-gameboard {
+        flex-direction: column;
+    }
+
+    .product-page-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 580px) {
+    .avatar-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .mission-topbar {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .mission-title-center {
+        order: -1;
+    }
+
+    .mission-score-tracker {
+        text-align: center;
+    }
+
+    .rules-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .certificate-actions {
+        flex-direction: column;
+        gap: 12px;
+    }
+    
+    .action-buttons-group {
+        flex-direction: column;
+        width: 100%;
+    }
+}
